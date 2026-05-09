@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Medicamentos</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <h1>Lista de medicamentos</h1>
+
+        <table>
+
+            <thead>
+    <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Precio</th>
+        <th>Stock</th>
+        <th>Acciones</th>
+    </tr>
+</thead>
+
+<tbody>
+
+    {% for m in medicamentos %}
+
+    <tr>
+
+        <td>{{ m.id }}</td>
+        <td>{{ m.nombre }}</td>
+        <td>${{ m.precio }}</td>
+        <td>{{ m.stock }}</td>
+
+        <td>
+
+            <form action="/medicamentos/eliminar/{{ m.id }}"
+            method="POST">
+
+                <button type="submit">
+                    Eliminar
+                </button>
+
+            </form>
+
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+        </tbody>
+
+        </table>
+
+    </div>
+
+</body>
+</html>
